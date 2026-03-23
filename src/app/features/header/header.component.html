@@ -1,0 +1,42 @@
+<header class="header">
+  <div class="header__container">
+    <!-- Logo -->
+    <div class="header__logo">
+      <a href="#" class="header__logo-link">
+        <span class="header__logo-text">LOGO</span>
+      </a>
+    </div>
+
+    <!-- Main Content Area with Click Outside -->
+    <div
+      class="header__main"
+      (appClickOutside)="onClickOutside()"
+    >
+      <!-- Navigation Menu -->
+      <app-nav-menu
+        class="header__nav"
+        [items]="menuItems"
+        [isHidden]="(isSearchExpanded$ | async) ?? false"
+      ></app-nav-menu>
+
+      <!-- Search Section -->
+      <div class="header__search-wrapper">
+        <app-search-bar
+          [isExpanded]="(isSearchExpanded$ | async) ?? false"
+          [query]="(searchQuery$ | async) ?? ''"
+          (searchToggle)="onSearchToggle()"
+          (closeSearch)="onSearchClose()"
+          (queryChange)="onQueryChange($event)"
+          (searchSubmit)="onSearchSubmit($event)"
+        ></app-search-bar>
+
+        <!-- Filter Panel (positioned below search bar) -->
+        <app-filter-panel
+          [isVisible]="(isFilterPanelVisible$ | async) ?? false"
+          [filters]="(searchFilters$ | async) ?? { author: '' }"
+          (filtersChange)="onFiltersChange($event)"
+        ></app-filter-panel>
+      </div>
+    </div>
+  </div>
+</header>

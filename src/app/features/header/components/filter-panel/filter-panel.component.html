@@ -1,0 +1,36 @@
+<div
+  class="filter-panel"
+  [@filterPanel]="isVisible ? 'visible' : 'hidden'"
+  [class.filter-panel--visible]="isVisible"
+>
+  <div class="filter-panel__content">
+    <div class="filter-panel__group">
+      <label class="filter-panel__label" for="authorFilter">
+        Автор
+      </label>
+      <input
+        id="authorFilter"
+        class="filter-panel__input"
+        type="text"
+        placeholder="Введите имя автора..."
+        [value]="filters.author"
+        (input)="onAuthorChange($event)"
+        [attr.tabindex]="isVisible ? 0 : -1"
+      />
+    </div>
+
+    <!-- Additional filter fields can be added here -->
+    <!--
+    <div class="filter-panel__group">
+      <label class="filter-panel__label" for="dateFilter">
+        Дата
+      </label>
+      <input
+        id="dateFilter"
+        class="filter-panel__input"
+        type="date"
+      />
+    </div>
+    -->
+  </div>
+</div>

@@ -1,0 +1,13 @@
+<nav
+  class="nav-menu"
+  [@menuSlide]="isHidden ? 'hidden' : 'visible'"
+  [class.nav-menu--hidden]="isHidden"
+>
+  <ul class="nav-menu__list">
+    <li class="nav-menu__item" *ngFor="let item of items">
+      <a class="nav-menu__link" [href]="item.link">
+        {{ item.label }}
+      </a>
+    </li>
+  </ul>
+</nav>

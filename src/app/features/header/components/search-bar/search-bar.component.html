@@ -1,0 +1,55 @@
+<div
+  class="search-bar"
+  [@searchExpand]="isExpanded ? 'expanded' : 'collapsed'"
+  [class.search-bar--expanded]="isExpanded"
+>
+  <!-- Search Icon (trigger when collapsed) -->
+  <button
+    class="search-bar__icon-btn"
+    (click)="onSearchIconClick()"
+    [attr.aria-label]="isExpanded ? 'Search' : 'Open search'"
+    type="button"
+  >
+    <app-icon
+      name="search"
+      [size]="22"
+      [color]="isExpanded ? '#5f6368' : '#ffffff'"
+    ></app-icon>
+  </button>
+
+  <!-- Search Input (visible when expanded) -->
+  <input
+    #searchInput
+    class="search-bar__input"
+    type="text"
+    placeholder="Поиск..."
+    [value]="query"
+    (input)="onQueryInput($event)"
+    (keydown)="onKeydown($event)"
+    [attr.tabindex]="isExpanded ? 0 : -1"
+    aria-label="Search query"
+  />
+
+  <!-- Submit Button (visible when expanded) -->
+  <button
+    class="search-bar__submit-btn"
+    [@buttonAppear]="isExpanded ? 'visible' : 'hidden'"
+    (click)="onSubmit()"
+    type="button"
+    [attr.tabindex]="isExpanded ? 0 : -1"
+  >
+    Найти
+  </button>
+
+  <!-- Close Button (visible when expanded) -->
+  <button
+    class="search-bar__close-btn"
+    [@buttonAppear]="isExpanded ? 'visible' : 'hidden'"
+    (click)="onCloseClick()"
+    type="button"
+    [attr.tabindex]="isExpanded ? 0 : -1"
+    aria-label="Close search"
+  >
+    <app-icon name="close" [size]="20" color="#5f6368"></app-icon>
+  </button>
+</div>

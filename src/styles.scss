@@ -1,0 +1,112 @@
+/* Global Styles */
+
+/* ==================== Variables ==================== */
+:root {
+  --color-primary: #1a73e8;
+  --color-primary-dark: #1557b0;
+  --color-accent: #f9a825;
+  --color-accent-hover: #f57f17;
+  --color-text-dark: #202124;
+  --color-text-light: #5f6368;
+  --color-white: #ffffff;
+  --color-border: #dadce0;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+  --color-shadow-strong: rgba(0, 0, 0, 0.2);
+
+  --header-height: 64px;
+  --header-height-mobile: 56px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 24px;
+  --border-radius-full: 100px;
+
+  --transition-fast: 200ms ease-in;
+  --transition-medium: 350ms ease-out;
+  --transition-slow: 500ms ease-out;
+
+  --z-header: 1000;
+  --z-dropdown: 1100;
+  --z-overlay: 1200;
+}
+
+/* ==================== Breakpoints ==================== */
+$breakpoint-mobile: 414px;
+$breakpoint-desktop: 1440px;
+
+@mixin respond-to-mobile {
+  @media (max-width: #{$breakpoint-desktop - 1px}) {
+    @content;
+  }
+}
+
+@mixin respond-to-desktop {
+  @media (min-width: $breakpoint-desktop) {
+    @content;
+  }
+}
+
+/* ==================== Reset & Base ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: var(--color-text-dark);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+/* ==================== Utility Classes ==================== */
+.container {
+  width: 100%;
+  max-width: $breakpoint-desktop;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+
+  @include respond-to-desktop {
+    padding: 0 var(--spacing-xl);
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
